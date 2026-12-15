@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 
 /**
  * Palco da tela de login (só em telas largas): a marca entra animada e, atrás
@@ -81,17 +80,6 @@ function useCountUp(target: number, delay: number, ms = 1400): number {
   return value;
 }
 
-function Sparkline({ values }: { values: number[] }) {
-  const d = values
-    .map((v, i) => `${i === 0 ? "M" : "L"} ${(i / (values.length - 1)) * 64} ${22 - v * 22}`)
-    .join(" ");
-  return (
-    <svg viewBox="0 0 64 22" width="64" height="22" className="lst-spark" aria-hidden>
-      <path d={d} fill="none" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export interface StageCard {
   rotulo: string;
   /** Valor final; o palco conta de 0 até ele. */
@@ -108,7 +96,7 @@ export interface StageCard {
  */
 export function LoginStage({
   titulo = "Cada conversa vira negócio. Cada negócio, receita.",
-  lead = "WhatsApp, Instagram, e-mail e voz atendidos pela IA, num funil que a equipe inteira enxerga e acompanha.",
+  lead = "WhatsApp, Instagram e e-mail atendidos pela IA, num funil que a equipe inteira enxerga e acompanha.",
   cards = [
     { rotulo: "Vendas · 30 dias", valor: 482.6, formato: "moeda-mil", sub: "18,4% vs. mês anterior", delta: true },
     { rotulo: "Conversas atendidas pela IA", valor: 11920, formato: "inteiro", sub: "WhatsApp, Instagram e e-mail · 90 dias" },
@@ -123,8 +111,6 @@ export function LoginStage({
   const barsRef = useRef<SVGGElement>(null);
   const tweening = useRef<number>(0);
 
-  const revenue = useCountUp(cards[0].valor, 1500);
-  const conversations = useCountUp(cards[1].valor, 1750);
   const sources = useCountUp(cards[2].valor, 2000, 900);
 
   const line = useMemo(() => smoothPath(series), [series]);
@@ -304,46 +290,14 @@ export function LoginStage({
 
         <div
           className="lst-card"
-          style={{ top: "0%", right: "3%", "--in": "1.5s", "--float": "8s" } as React.CSSProperties}
-        >
-          <p className="lst-k">{cards[0].rotulo}</p>
-          <div className="lst-row">
-            <p className="lst-v">
-              R${" "}
-              {revenue.toLocaleString("pt-BR", {
-                minimumFractionDigits: 1,
-                maximumFractionDigits: 1,
-              })}{" "}
-              mil
-            </p>
-            <Sparkline values={series.slice(-8)} />
-          </div>
-          <span className="lst-delta">
-            <ArrowUpRight size={12} strokeWidth={2.4} /> {cards[0].sub}
-          </span>
-        </div>
-
-        <div
-          className="lst-card"
           style={
-            { top: "16%", left: "0%", "--in": "1.75s", "--float": "10s" } as React.CSSProperties
-          }
-        >
-          <p className="lst-k">{cards[1].rotulo}</p>
-          <p className="lst-v">{Math.round(conversations).toLocaleString("pt-BR")}</p>
-          <p className="lst-sub">{cards[1].sub}</p>
-        </div>
-
-        <div
-          className="lst-card"
-          style={
-            { top: "38%", right: "12%", "--in": "2s", "--float": "11s" } as React.CSSProperties
+            { top: "4%", right: "3%", "--in": "2s", "--float": "11s" } as React.CSSProperties
           }
         >
           <p className="lst-k">{cards[2].rotulo}</p>
           <p className="lst-v">{Math.round(sources)}</p>
           <div className="lst-dots">
-            {Array.from({ length: 6 }, (_, i) => (
+            {Array.from({ length: cards[2].valor }, (_, i) => (
               <span key={i} className={i < Math.round(sources) ? "on" : ""} />
             ))}
           </div>
