@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { SubidoLogo } from "@/components/brand/subido-logo";
 
 /**
  * Palco da tela de login (só em telas largas): a marca entra animada e, atrás
@@ -265,7 +264,7 @@ export function LoginStage({
       `}</style>
 
       <div className="lst-head">
-        <SubidoLogo height={56} animate="intro" loopEvery={9000} tone="inverse" title="subido AI" />
+        <img src="/brand/samen/samen-empilhado-escuro.svg" alt="SAMEN" style={{ height: 72, width: "auto" }} />
         <h2 className="lst-title">{titulo}</h2>
         <p className="lst-lead">{lead}</p>
       </div>

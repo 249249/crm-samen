@@ -1,7 +1,6 @@
 import { useCallback, useState, type ComponentType, type ReactNode } from "react";
 import { ChevronDown, LogOut, Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { SubidoLogo } from "@/components/brand/subido-logo";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 /**
@@ -60,11 +59,11 @@ export interface AppShellProps {
 }
 
 export function SidebarBrand({ produto, compact = false }: { produto: string; compact?: boolean }) {
-  // Logo SUBIDO AI; passar o mouse dispara o "momento" dela (barras atualizam).
-  // A marca é a SUBIDO AI; o nome do produto fica embaixo, pequeno, em caps.
+  // Logo SAMEN (public/brand/samen); recolhida mostra só a semente.
+  // O nome do produto fica embaixo, pequeno, em caps.
   return (
     <span className="ds-brand flex flex-col items-start gap-1.5 text-sidebar-foreground">
-      <SubidoLogo height={compact ? 18 : 24} animate="hover" title="subido AI" />
+      <img src={compact ? "/brand/samen/samen-simbolo.svg" : "/brand/samen/samen-horizontal-escuro.svg"} alt="SAMEN" style={{ height: compact ? 22 : 26, width: "auto" }} />
       {!compact && (
         <span
           className="text-[0.6875rem] font-medium uppercase text-[var(--via-text-muted)]"

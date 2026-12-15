@@ -10,7 +10,7 @@
  */
 
 // Troque a versao (v1 -> v2 ...) sempre que quiser invalidar o cache antigo.
-const CACHE = "flowcrm-v3"; // v3: ícones novos (símbolo neutro)
+const CACHE = "flowcrm-v4"; // v4: logo e ícones da SAMEN
 
 // App shell minimo pre-cacheado no install.
 const APP_SHELL = [
