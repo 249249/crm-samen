@@ -63,7 +63,7 @@ export function SidebarBrand({ produto, compact = false }: { produto: string; co
   // O nome do produto fica embaixo, pequeno, em caps.
   return (
     <span className="ds-brand flex flex-col items-start gap-1.5 text-sidebar-foreground">
-      <img src={compact ? "/brand/samen/samen-simbolo.svg" : "/brand/samen/samen-horizontal-escuro.svg"} alt="SAMEN" style={{ height: compact ? 22 : 26, width: "auto" }} />
+      <img src={compact ? "/brand/samen/samen-simbolo.svg" : "/brand/samen/samen-horizontal-claro.svg"} alt="SAMEN" style={{ height: compact ? 22 : 26, width: "auto" }} />
       {!compact && (
         <span
           className="text-[0.6875rem] font-medium uppercase text-[var(--via-text-muted)]"
